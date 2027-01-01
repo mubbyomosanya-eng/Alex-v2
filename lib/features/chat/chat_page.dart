@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'chat_controller.dart';
+import 'models/chat_message.dart';
 
 class ChatPage extends StatefulWidget {
   const ChatPage({super.key});
@@ -8,25 +10,22 @@ class ChatPage extends StatefulWidget {
 }
 
 class _ChatPageState extends State<ChatPage> {
+  final ChatController _chatController = ChatController();
   final TextEditingController _messageController =
       TextEditingController();
-
-  final List<String> _messages = [];
 
   void _sendMessage() {
     final message = _messageController.text.trim();
 
     if (message.isEmpty) return;
 
-    setState(() {
-      _messages.add(message);
-    });
-
+    _chatController.addUserMessage(message);
     _messageController.clear();
   }
 
   @override
   void dispose() {
+    _chatController.dispose();
     _messageController.dispose();
     super.dispose();
   }
@@ -45,25 +44,21 @@ class _ChatPageState extends State<ChatPage> {
             ),
           ],
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.more_vert),
-          ),
-        ],
       ),
       body: Column(
         children: [
           Expanded(
-            child: _messages.isEmpty
-                ? const Center(
+            child: AnimatedBuilder(
+              animation: _chatController,
+              builder: (context, child) {
+                final messages = _chatController.messages;
+
+                if (messages.isEmpty) {
+                  return const Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          Icons.auto_awesome,
-                          size: 52,
-                        ),
+                        Icon(Icons.auto_awesome, size: 52),
                         SizedBox(height: 16),
                         Text(
                           'Hello, I am Alex.',
@@ -73,9 +68,7 @@ class _ChatPageState extends State<ChatPage> {
                           ),
                         ),
                         SizedBox(height: 8),
-                        Text(
-                          'Your personal AI assistant.',
-                        ),
+                        Text('Your personal AI assistant.'),
                         SizedBox(height: 6),
                         Text(
                           'AI model connection is coming next.',
@@ -83,30 +76,43 @@ class _ChatPageState extends State<ChatPage> {
                         ),
                       ],
                     ),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: _messages.length,
-                    itemBuilder: (context, index) {
-                      return Align(
-                        alignment: Alignment.centerRight,
-                        child: Container(
-                          margin: const EdgeInsets.only(bottom: 12),
-                          padding: const EdgeInsets.all(14),
-                          constraints: const BoxConstraints(
-                            maxWidth: 300,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .primaryContainer,
-                            borderRadius: BorderRadius.circular(18),
-                          ),
-                          child: Text(_messages[index]),
+                  );
+                }
+
+                return ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: messages.length,
+                  itemBuilder: (context, index) {
+                    final message = messages[index];
+                    final isUser = message.isUser;
+
+                    return Align(
+                      alignment: isUser
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
+                      child: Container(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        padding: const EdgeInsets.all(14),
+                        constraints: const BoxConstraints(
+                          maxWidth: 320,
                         ),
-                      );
-                    },
-                  ),
+                        decoration: BoxDecoration(
+                          color: isUser
+                              ? Theme.of(context)
+                                  .colorScheme
+                                  .primaryContainer
+                              : Theme.of(context)
+                                  .colorScheme
+                                  .surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Text(message.content),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
           ),
           SafeArea(
             child: Padding(
