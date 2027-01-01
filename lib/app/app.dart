@@ -1,25 +1,26 @@
 import 'package:flutter/material.dart';
+import 'app_theme.dart';
 
 class AlexApp extends StatelessWidget {
   const AlexApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    const seedColor = Color(0xFF6750A4);
-
     return MaterialApp(
       title: 'Alex',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: seedColor,
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
+      theme: AlexTheme.lightTheme,
+      darkTheme: AlexTheme.darkTheme,
+      themeMode: ThemeMode.dark,
       home: const Scaffold(
         body: Center(
-          child: Text('Alex V2'),
+          child: Text(
+            'Alex V2',
+            style: TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ),
       ),
     );
