@@ -1,4 +1,4 @@
-name: Alex V2 CI
+name: Alex V2 CI and Android Build
 
 on:
   push:
@@ -29,3 +29,31 @@ jobs:
 
       - name: Run tests
         run: flutter test
+
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: alex-v2-android-debug
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 14
