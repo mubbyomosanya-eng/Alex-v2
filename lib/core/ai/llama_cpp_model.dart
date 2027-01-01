@@ -54,8 +54,13 @@ class LlamaCppModel implements AiModel {
       ],
     );
 
-    return response.content;
-  }
+    final content = response.content;
+
+if (content == null) {
+  throw StateError('Alex received an empty model response.');
+}
+
+return content;
 
   @override
   Future<void> dispose() async {
