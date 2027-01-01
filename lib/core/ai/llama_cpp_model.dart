@@ -1,4 +1,3 @@
-
 import 'package:llm_llamacpp/llm_llamacpp.dart';
 
 import 'ai_model.dart';
@@ -56,11 +55,12 @@ class LlamaCppModel implements AiModel {
 
     final content = response.content;
 
-if (content == null) {
-  throw StateError('Alex received an empty model response.');
-}
+    if (content == null) {
+      throw StateError('Alex received an empty model response.');
+    }
 
-return content;
+    return content;
+  }
 
   @override
   Future<void> dispose() async {
