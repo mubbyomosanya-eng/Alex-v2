@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_theme.dart';
+import '../features/chat/chat_page.dart';
 
 class AlexApp extends StatelessWidget {
   const AlexApp({super.key});
@@ -12,17 +13,7 @@ class AlexApp extends StatelessWidget {
       theme: AlexTheme.lightTheme,
       darkTheme: AlexTheme.darkTheme,
       themeMode: ThemeMode.dark,
-      home: const Scaffold(
-        body: Center(
-          child: Text(
-            'Alex V2',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-      ),
+      home: const ChatPage(),
     );
   }
 }
