@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'chat_controller.dart';
+import 'widgets/message_bubble.dart';
 
 class ChatPage extends StatefulWidget {
   const ChatPage({super.key});
@@ -82,31 +83,8 @@ class _ChatPageState extends State<ChatPage> {
                   padding: const EdgeInsets.all(16),
                   itemCount: messages.length,
                   itemBuilder: (context, index) {
-                    final message = messages[index];
-                    final isUser = message.isUser;
-
-                    return Align(
-                      alignment: isUser
-                          ? Alignment.centerRight
-                          : Alignment.centerLeft,
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        padding: const EdgeInsets.all(14),
-                        constraints: const BoxConstraints(
-                          maxWidth: 320,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isUser
-                              ? Theme.of(context)
-                                  .colorScheme
-                                  .primaryContainer
-                              : Theme.of(context)
-                                  .colorScheme
-                                  .surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                        child: Text(message.content),
-                      ),
+                    return MessageBubble(
+                      message: messages[index],
                     );
                   },
                 );
